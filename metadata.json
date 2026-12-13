@@ -1,0 +1,6 @@
+{
+  "name": "Fat Loss Blueprint — Daily Macro Tracker",
+  "description": "Fast, mobile-first daily calorie and macronutrient tracker with one-tap staple meals, AI photo macro estimation, custom targets, and CSV/JSON export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
