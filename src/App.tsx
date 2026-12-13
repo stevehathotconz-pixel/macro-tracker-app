@@ -7,6 +7,7 @@ import { EditFoodModal, type EditTarget } from "./components/EditFoodModal";
 import { FoodLog } from "./components/FoodLog";
 import { FooterSection } from "./components/FooterSection";
 import { MacroRings } from "./components/MacroRings";
+import type { BuiltMealOutput } from "./components/MealBuilder";
 import { SettingsModal } from "./components/SettingsModal";
 import { StapleMeals } from "./components/StapleMeals";
 import { ToastContainer } from "./components/ToastContainer";
@@ -154,6 +155,38 @@ export default function App() {
         fat: meal.fat,
         carbs: meal.carbs,
         tag: "Custom",
+      };
+      setPresets((prev) => [newPreset, ...prev]);
+    }
+  };
+
+  const handleSaveBuiltPreset = (meal: BuiltMealOutput) => {
+    const newPreset: FoodPreset = {
+      id: `custom_${Date.now()}`,
+      name: meal.name,
+      sub: meal.sub || "Built from ingredients",
+      kcal: meal.kcal,
+      protein: meal.protein,
+      fat: meal.fat,
+      carbs: meal.carbs,
+      tag: meal.tag || "Custom",
+    };
+    setPresets((prev) => [newPreset, ...prev]);
+    showToast(`Saved "${meal.name}" to One-Tap Staple Meals!`, "success");
+  };
+
+  const handleLogBuiltMeal = (meal: BuiltMealOutput, alsoSavePreset: boolean) => {
+    handleAddMeal(meal);
+    if (alsoSavePreset) {
+      const newPreset: FoodPreset = {
+        id: `custom_${Date.now()}`,
+        name: meal.name,
+        sub: meal.sub || "Built from ingredients",
+        kcal: meal.kcal,
+        protein: meal.protein,
+        fat: meal.fat,
+        carbs: meal.carbs,
+        tag: meal.tag || "Custom",
       };
       setPresets((prev) => [newPreset, ...prev]);
     }
@@ -502,12 +535,16 @@ export default function App() {
           setGoals(newGoals);
           showToast("Macro goals updated!", "success");
         }}
+        onSaveBuiltPreset={handleSaveBuiltPreset}
+        onLogBuiltMeal={handleLogBuiltMeal}
       />
 
       <CustomFoodModal
         isOpen={isCustomOpen}
         onClose={() => setIsCustomOpen(false)}
         onAddFood={handleAddCustomFood}
+        onSaveBuiltPreset={handleSaveBuiltPreset}
+        onLogBuiltMeal={handleLogBuiltMeal}
       />
 
       <EditFoodModal
