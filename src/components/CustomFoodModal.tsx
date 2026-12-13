@@ -123,6 +123,9 @@ export const CustomFoodModal: React.FC<CustomFoodModalProps> = ({
       };
 
       if (!res.ok) {
+        if (res.status === 404) {
+          throw new Error("Photo estimation needs the backend server (unavailable on static GitHub Pages).");
+        }
         throw new Error(body.error || `Estimation failed (${res.status})`);
       }
 
